@@ -121,6 +121,7 @@
   /* ---------- seletor de áreas do laser ---------- */
   const areas = [...document.querySelectorAll(".area")];
   const cta = document.getElementById("areasCta");
+  if (cta) {
   const updateAreas = () => {
     const sel = areas.filter((a) => a.getAttribute("aria-pressed") === "true").map((a) => a.textContent.trim());
     cta.href = waLink(sel.length
@@ -135,6 +136,7 @@
   cta.target = "_blank"; cta.rel = "noopener";
   cta.addEventListener("click", () => track("whatsapp_click", { origem: "laser-areas", servico: "Depilação a laser: " + areas.filter((a) => a.getAttribute("aria-pressed") === "true").map((a) => a.textContent.trim()).join(", ") }));
   updateAreas();
+  }
 
   /* ---------- dúvidas: uma aberta por vez ---------- */
   const det = [...document.querySelectorAll(".faq details")];
