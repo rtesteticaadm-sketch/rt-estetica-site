@@ -17,3 +17,10 @@
   fórmulas repetidas de emoji no rodapé. Rodapé padrão já está em `FOOT` no content.py.
 - Se a pasta do mês já existir no site, gere em uma pasta nova (ex.: AAAA-MM-v2) para o
   Metricool não pegar imagem antiga do cache.
+
+## Fotos do espaço (a partir de dez/2026)
+- Toda publicação nova usa as fotos do espaço renovado (`social/fotos-espaco-2026-12/`).
+  Fotos antigas (mesa de madeira rústica, piso antigo) não entram mais em post novo.
+- Para trocar capa e lâmina final de carrosséis já prontos:
+  `python3 tools/social/capas_fotos_novas.py <origem> <destino> social/fotos-espaco-2026-12 slug=foto,y0 ...`
+  (foto: recepcao, sala, balcao, espera, espelho; y0 = corte vertical na foto 1800x3200).
