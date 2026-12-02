@@ -515,3 +515,34 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 }
 .footer__links { flex-wrap: wrap; row-gap: .6rem; }
 @media (max-width: 560px) { .footer__grid { flex-wrap: wrap; } .footer__links { gap: .6rem 1.1rem; } }
+
+/* ---------- ícones das redes com as cores originais dos aplicativos ---------- */
+.social-strip__inner { min-height: 58px; gap: 1.2rem; }
+.social-strip__label { font-size: .8rem; color: #F3E7DC; }
+.social { gap: .7rem; }
+.social__btn { width: 42px; height: 42px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.9); }
+.social__btn svg { width: 22px; height: 22px; }
+.social__btn--ig { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+.social__btn--fb { background: #1877F2; }
+.social__btn--yt { background: #FF0000; }
+.social__btn--wa { background: #25D366; }
+.social__btn--ig:hover, .social__btn--ig:focus-visible { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); filter: brightness(1.08); }
+.social__btn--fb:hover, .social__btn--fb:focus-visible { background: #0F66D8; }
+.social__btn--yt:hover, .social__btn--yt:focus-visible { background: #E00000; }
+.social__btn--wa:hover, .social__btn--wa:focus-visible { background: #1EBE5A; }
+.social__btn:hover, .social__btn:focus-visible { transform: translateY(-2px) scale(1.06); }
+@media (max-width: 560px) {
+  .social-strip__inner { min-height: 54px; gap: .8rem; }
+  .social-strip__label { font-size: .68rem; }
+  .social__btn { width: 38px; height: 38px; }
+  .social__btn svg { width: 20px; height: 20px; }
+}
+
+/* ---------- check-up 2027: navegação e toque ---------- */
+html, body { overflow-x: clip; }
+.svc__more { align-self: flex-start; margin-top: .55rem; font-size: .86rem; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; padding: .3rem 0; }
+.svc__more:hover { color: var(--wine); }
+.svc--wide .svc__more { grid-column: 1 / -1; margin-top: -.6rem; }
+.footer__links a, .footer__links button { padding: .45rem 0; min-height: 40px; display: inline-flex; align-items: center; }
+.footer__svc a { display: inline-block; padding: .2rem 0; }
+@media (max-width: 560px) { .crumbs a, .crumbs span { padding: .3rem 0; } }

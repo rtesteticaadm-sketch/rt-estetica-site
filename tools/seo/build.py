@@ -37,10 +37,10 @@ def social_strip():
     <div class="social-strip__inner">
       <span class="social-strip__label">Siga a RT nas redes</span>
       <ul class="social">
-        <li><a class="social__btn" href="{IG}" target="_blank" rel="noopener" aria-label="Instagram da RT Estética Avançada" data-track="rede_instagram">{SVG["ig"]}</a></li>
-        <li><a class="social__btn" href="{FB}" target="_blank" rel="noopener" aria-label="Facebook da RT Estética Avançada" data-track="rede_facebook">{SVG["fb"]}</a></li>
-        <li><a class="social__btn" href="{YT}" target="_blank" rel="noopener" aria-label="Canal da RT Estética Avançada no YouTube" data-track="rede_youtube">{SVG["yt"]}</a></li>
-        <li><a class="social__btn" data-wa="Olá! Vim pelo site e quero agendar uma avaliação." data-wa-origem="redes-topo" href="{WA}" aria-label="WhatsApp da RT Estética Avançada">{SVG["wa"]}</a></li>
+        <li><a class="social__btn social__btn--ig" href="{IG}" target="_blank" rel="noopener" aria-label="Instagram da RT Estética Avançada" data-track="rede_instagram">{SVG["ig"]}</a></li>
+        <li><a class="social__btn social__btn--fb" href="{FB}" target="_blank" rel="noopener" aria-label="Facebook da RT Estética Avançada" data-track="rede_facebook">{SVG["fb"]}</a></li>
+        <li><a class="social__btn social__btn--yt" href="{YT}" target="_blank" rel="noopener" aria-label="Canal da RT Estética Avançada no YouTube" data-track="rede_youtube">{SVG["yt"]}</a></li>
+        <li><a class="social__btn social__btn--wa" data-wa="Olá! Vim pelo site e quero agendar uma avaliação." data-wa-origem="redes-topo" href="{WA}" aria-label="WhatsApp da RT Estética Avançada">{SVG["wa"]}</a></li>
       </ul>
     </div>
   </div>
