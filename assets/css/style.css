@@ -441,3 +441,26 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
   .tour__item { flex-basis: 74vw; }
   .tour__track { padding-inline: 13vw; }
 }
+
+/* ---------- guia: mitos e verdades + primeira sessão ---------- */
+.guide { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.guide__title { font-size: 1.55rem; margin-bottom: 1.4rem; color: var(--wine); }
+.myths { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.myth { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.3rem 1.2rem; }
+.myth:last-child { grid-column: 1 / -1; }
+.myth h3 { font-size: 1.3rem; margin: .7rem 0 .5rem; }
+.myth p { font-size: .95rem; color: var(--text); margin: 0; }
+.myth__tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; }
+.myth__tag--myth { background: var(--rose); color: var(--wine); }
+.myth__tag--true { background: var(--wine); color: #fff; }
+.myth__tag--depends { background: #EFE3CF; color: #7A5A2C; }
+.prep { list-style: none; margin: 0 0 2rem; padding: 0; border-top: 1px solid var(--line); }
+.prep li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+.prep b { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; color: var(--gold); line-height: 1; }
+.prep h3 { font-size: 1.2rem; margin-bottom: .3rem; }
+.prep p { margin: 0; font-size: .95rem; }
+.guide__cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+@media (max-width: 860px) {
+  .guide { grid-template-columns: 1fr; }
+  .myths { grid-template-columns: 1fr; }
+}
