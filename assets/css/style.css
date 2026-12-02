@@ -418,3 +418,26 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
   .tour__item { transform: none; opacity: 1; }
 }
 @media (max-width: 560px) { .deck figcaption { display: none; } .seal { right: -4%; bottom: 8%; } }
+
+/* ---------- faixa de redes sociais (topo) ---------- */
+.social-strip { background: var(--wine); color: #F3E7DC; }
+.social-strip__inner { width: min(1180px, 92vw); margin-inline: auto; min-height: 46px; display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: .35rem 0; }
+.social-strip__label { font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #E2C9A0; }
+.social { list-style: none; margin: 0; padding: 0; display: flex; gap: .55rem; }
+.social__btn { width: 34px; height: 34px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; transition: transform .2s var(--ease), background .2s; }
+.social__btn svg { width: 18px; height: 18px; fill: currentColor; }
+.social__btn:hover, .social__btn:focus-visible { background: #1EBE5A; transform: translateY(-2px); }
+.social-strip :focus-visible { outline-color: #F3E7DC; }
+@media (max-width: 560px) {
+  .social-strip__inner { justify-content: center; }
+  .social-strip__label { font-size: .66rem; letter-spacing: .14em; }
+  .social__btn { width: 32px; height: 32px; }
+}
+
+/* ---------- tour com fotos verticais do espaço novo ---------- */
+.tour__item { flex-basis: min(42vw, 420px); aspect-ratio: 4 / 5; }
+.tour__track { padding-inline: calc(50% - min(21vw, 210px)); }
+@media (max-width: 860px) {
+  .tour__item { flex-basis: 74vw; }
+  .tour__track { padding-inline: 13vw; }
+}
