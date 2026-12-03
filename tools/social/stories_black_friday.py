@@ -1,7 +1,7 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = sys.argv[1]
+OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 W, H = 1080, 1920
 M = 96
 WINE = (62, 8, 20); WINE_INK = (74, 12, 28); CREAM = (243, 235, 225); CREAM2 = (236, 225, 212)
@@ -118,40 +118,41 @@ def card(fname, kicker, sub, rows, features, closing, show_apenas, tagline=None,
     img.save(f"{OUT}/{fname}", quality=95, subsampling=0)
 
 
-FEM = [(("Virilha completa", "499"), "PACOTE COM 8 SESSÕES"), (("Axilas", "99"), None),
-       (("Meia perna", "599"), None), (("Pernas completas", "899"), None)]
-MASC = [(("Virilha completa", "599"), None), (("Costas completas", "599"), None), (("Tórax", "399"), None),
-        (("Abdômen", "399"), None), (("Faixa de barba", "99"), None)]
+if __name__ == "__main__":
+    FEM = [(("Virilha completa", "499"), "PACOTE COM 8 SESSÕES"), (("Axilas", "99"), None),
+           (("Meia perna", "599"), None), (("Pernas completas", "899"), None)]
+    MASC = [(("Virilha completa", "599"), None), (("Costas completas", "599"), None), (("Tórax", "399"), None),
+            (("Abdômen", "399"), None), (("Faixa de barba", "99"), None)]
 
-if len(sys.argv) > 2 and sys.argv[2] == "prorrogada":
-    # Black Friday prorrogada até sábado, 05/12/2026
-    card("story_feminino_prorrogada.jpg",
-         "PRORROGADA · DEPILAÇÃO A LASER",
-         ["Valores mantidos até sábado, 05/12, com até", "80% de desconto nos procedimentos a laser."],
-         FEM,
+    if len(sys.argv) > 2 and sys.argv[2] == "prorrogada":
+        # Black Friday prorrogada até sábado, 05/12/2026
+        card("story_feminino_prorrogada.jpg",
+             "PRORROGADA · DEPILAÇÃO A LASER",
+             ["Valores mantidos até sábado, 05/12, com até", "80% de desconto nos procedimentos a laser."],
+             FEM,
+             ["Depilação a laser, harmonização facial,", "tratamentos para a pele e muito mais."],
+             "Últimos dias para garantir o seu.", True, "VÁLIDO ATÉ SÁBADO, 05/12", head2="até sábado.")
+        card("story_masculino_prorrogada.jpg",
+             "PRORROGADA · CUIDADO E ESTÉTICA MASCULINA",
+             ["Valores mantidos até sábado, 05/12, com até", "80% de desconto nos procedimentos."],
+             MASC,
+             ["Pele mais lisa e livre de pelos, com", "atendimento discreto e horário marcado."],
+             "Últimos dias para garantir o seu.", False, "VÁLIDO ATÉ SÁBADO, 05/12", head2="até sábado.")
+        print("ok"); sys.exit()
+
+    card("story_feminino_v2.jpg",
+         "SÓ ATÉ HOJE · DEPILAÇÃO A LASER",
+         ["Com até 80% de desconto em todos os", "procedimentos a laser."],
+         [(("Virilha completa", "499"), "PACOTE COM 8 SESSÕES"), (("Axilas", "99"), None),
+          (("Meia perna", "599"), None), (("Pernas completas", "899"), None)],
          ["Depilação a laser, harmonização facial,", "tratamentos para a pele e muito mais."],
-         "Últimos dias para garantir o seu.", True, "VÁLIDO ATÉ SÁBADO, 05/12", head2="até sábado.")
-    card("story_masculino_prorrogada.jpg",
-         "PRORROGADA · CUIDADO E ESTÉTICA MASCULINA",
-         ["Valores mantidos até sábado, 05/12, com até", "80% de desconto nos procedimentos."],
-         MASC,
-         ["Pele mais lisa e livre de pelos, com", "atendimento discreto e horário marcado."],
-         "Últimos dias para garantir o seu.", False, "VÁLIDO ATÉ SÁBADO, 05/12", head2="até sábado.")
-    print("ok"); sys.exit()
+         "Não perca essa oportunidade.", True, "CUIDAR DE VOCÊ NUNCA FOI TÃO BOM")
 
-card("story_feminino_v2.jpg",
-     "SÓ ATÉ HOJE · DEPILAÇÃO A LASER",
-     ["Com até 80% de desconto em todos os", "procedimentos a laser."],
-     [(("Virilha completa", "499"), "PACOTE COM 8 SESSÕES"), (("Axilas", "99"), None),
-      (("Meia perna", "599"), None), (("Pernas completas", "899"), None)],
-     ["Depilação a laser, harmonização facial,", "tratamentos para a pele e muito mais."],
-     "Não perca essa oportunidade.", True, "CUIDAR DE VOCÊ NUNCA FOI TÃO BOM")
-
-card("story_masculino_v2.jpg",
-     "SÓ ATÉ HOJE · CUIDADO E ESTÉTICA MASCULINA",
-     ["Com até 80% de desconto em todos os", "procedimentos."],
-     [(("Virilha completa", "599"), None), (("Costas completas", "599"), None), (("Tórax", "399"), None),
-      (("Abdômen", "399"), None), (("Faixa de barba", "99"), None)],
-     ["Pele mais lisa e livre de pelos, procedimento", "seguro e resultados duradouros."],
-     "Não perca essa oportunidade.", False, "RTESTETICA.COM.BR")
-print("ok")
+    card("story_masculino_v2.jpg",
+         "SÓ ATÉ HOJE · CUIDADO E ESTÉTICA MASCULINA",
+         ["Com até 80% de desconto em todos os", "procedimentos."],
+         [(("Virilha completa", "599"), None), (("Costas completas", "599"), None), (("Tórax", "399"), None),
+          (("Abdômen", "399"), None), (("Faixa de barba", "99"), None)],
+         ["Pele mais lisa e livre de pelos, procedimento", "seguro e resultados duradouros."],
+         "Não perca essa oportunidade.", False, "RTESTETICA.COM.BR")
+    print("ok")
