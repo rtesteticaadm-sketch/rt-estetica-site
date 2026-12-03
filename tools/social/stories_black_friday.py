@@ -63,7 +63,7 @@ def price(d, xr, ybase, reais, small_label=None):
         tracked(d, (xr - cw - bw - 14 - rw - 14, ybase - 40), small_label, inter(20, "SemiBold"), GOLD, 3, align="r")
 
 
-def card(fname, kicker, sub, rows, features, closing, show_apenas, tagline=None):
+def card(fname, kicker, sub, rows, features, closing, show_apenas, tagline=None, head2="último dia."):
     img = Image.new("RGB", (W, H), CREAM)
     TOP = 800
     ImageDraw.Draw(img).rectangle([0, 0, W, TOP], fill=WINE)
@@ -80,14 +80,14 @@ def card(fname, kicker, sub, rows, features, closing, show_apenas, tagline=None)
 
     tracked(d, (M, 392), kicker, inter(24, "SemiBold"), GOLD, 5)
     d.text((M, 520), "Black Friday", font=lora(124), fill=CREAM, anchor="ls")
-    d.text((M - 4, 650), "último dia.", font=lora(140, True), fill=GOLD, anchor="ls")
+    d.text((M - 4, 650), head2, font=lora(140, True), fill=GOLD, anchor="ls")
     y = 728
     for ln in sub:
         d.text((M, y), ln, font=inter(34, "Regular"), fill=SOFT_D, anchor="ls"); y += 48
 
     # lista de valores
     y = TOP + 40
-    rowh = 124 if len(rows) == 4 else 104
+    rowh = 124 if len(rows) == 4 else 112
     for i, (name, note) in enumerate(rows):
         nm, val = name
         ybase = y + rowh - 44
@@ -117,6 +117,27 @@ def card(fname, kicker, sub, rows, features, closing, show_apenas, tagline=None)
     print(fname, "bar ends", y + 132)
     img.save(f"{OUT}/{fname}", quality=95, subsampling=0)
 
+
+FEM = [(("Virilha completa", "499"), "PACOTE COM 8 SESSÕES"), (("Axilas", "99"), None),
+       (("Meia perna", "599"), None), (("Pernas completas", "899"), None)]
+MASC = [(("Virilha completa", "599"), None), (("Costas completas", "599"), None), (("Tórax", "399"), None),
+        (("Abdômen", "399"), None), (("Faixa de barba", "99"), None)]
+
+if len(sys.argv) > 2 and sys.argv[2] == "prorrogada":
+    # Black Friday prorrogada até sábado, 05/12/2026
+    card("story_feminino_prorrogada.jpg",
+         "PRORROGADA · DEPILAÇÃO A LASER",
+         ["Valores mantidos até sábado, 05/12, com até", "80% de desconto nos procedimentos a laser."],
+         FEM,
+         ["Depilação a laser, harmonização facial,", "tratamentos para a pele e muito mais."],
+         "Últimos dias para garantir o seu.", True, "VÁLIDO ATÉ SÁBADO, 05/12", head2="até sábado.")
+    card("story_masculino_prorrogada.jpg",
+         "PRORROGADA · CUIDADO E ESTÉTICA MASCULINA",
+         ["Valores mantidos até sábado, 05/12, com até", "80% de desconto nos procedimentos."],
+         MASC,
+         ["Pele mais lisa e livre de pelos, com", "atendimento discreto e horário marcado."],
+         "Últimos dias para garantir o seu.", False, "VÁLIDO ATÉ SÁBADO, 05/12", head2="até sábado.")
+    print("ok"); sys.exit()
 
 card("story_feminino_v2.jpg",
      "SÓ ATÉ HOJE · DEPILAÇÃO A LASER",
