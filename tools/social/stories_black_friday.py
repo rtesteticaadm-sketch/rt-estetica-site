@@ -118,12 +118,13 @@ def card(fname, kicker, sub, rows, features, closing, show_apenas, tagline=None,
     img.save(f"{OUT}/{fname}", quality=95, subsampling=0)
 
 
-if __name__ == "__main__":
-    FEM = [(("Virilha completa", "499"), "PACOTE COM 8 SESSÕES"), (("Axilas", "99"), None),
-           (("Meia perna", "599"), None), (("Pernas completas", "899"), None)]
-    MASC = [(("Virilha completa", "599"), None), (("Costas completas", "599"), None), (("Tórax", "399"), None),
-            (("Abdômen", "399"), None), (("Faixa de barba", "99"), None)]
+FEM = [(("Virilha completa", "499"), "PACOTE COM 8 SESSÕES"), (("Axilas", "99"), None),
+       (("Meia perna", "599"), None), (("Pernas completas", "899"), None)]
+MASC = [(("Virilha completa", "599"), None), (("Costas completas", "599"), None), (("Tórax", "399"), None),
+        (("Abdômen", "399"), None), (("Faixa de barba", "99"), None)]
 
+
+if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[2] == "prorrogada":
         # Black Friday prorrogada até sábado, 05/12/2026
         card("story_feminino_prorrogada.jpg",
