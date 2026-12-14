@@ -32,7 +32,7 @@ POSTS = [
       ("Uma pausa já conta", "Uma limpeza de pele ou uma sessão marcada muda o jeito como você termina a semana."),
       ("Antes da virada", "Chame no WhatsApp e veja os horários disponíveis para cuidar de você ainda este ano."),
     ],
-    "caption": "Dezembro é bonito, mas cansa. É prova de fim de ano dos filhos, fechamento no serviço, lista de presentes e casa cheia. No meio disso tudo, quem costuma ficar para depois é você.\n\nSe der para reservar uma hora só sua antes da virada, reserve. Faz diferença no humor, na pele e no jeito de entrar no ano novo.",
+    "caption": "Dezembro é bonito, mas cansa. É prova de fim de ano dos filhos, fechamento no serviço, lista de presentes e casa cheia. No meio disso tudo, quem costuma ficar para depois é você.\n\nSe der para reservar uma hora só sua antes da virada, reserve. Faz diferença no humor, na pele e no jeito de entrar no ano novo.\n\nNesta semana atendemos até quarta, dia 23. Depois, voltamos de 28 a 30 de dezembro.",
   },
   {
     "slug": "03-natal-sem-cobranca", "date": "2026-12-23T10:00:00", "tema": "Pra se sentir bem",
@@ -44,7 +44,7 @@ POSTS = [
       ("Fique à vontade", "Use a roupa que te deixa bem e aproveite a noite sem se cobrar."),
       ("Feliz Natal", "A equipe da RT agradece a confiança de cada cliente que passou por aqui neste ano."),
     ],
-    "caption": "Nesta semana, o nosso recado é simples: aproveite. A ceia não precisa sair perfeita, a casa não precisa estar impecável e você não precisa dar conta de tudo sozinha.\n\nObrigada a cada cliente que confiou na RT em 2026. Que o Natal de vocês seja leve, com gente querida por perto. Feliz Natal!",
+    "caption": "Nesta semana, o nosso recado é simples: aproveite. A ceia não precisa sair perfeita, a casa não precisa estar impecável e você não precisa dar conta de tudo sozinha.\n\nObrigada a cada cliente que confiou na RT em 2026. Que o Natal de vocês seja leve, com gente querida por perto. Feliz Natal!\n\nHoje, 23/12, é o nosso último dia de atendimento antes do Natal. Voltamos na segunda, dia 28, e atendemos até o dia 30.",
   },
   {
     "slug": "04-promessa-de-ano-novo", "date": "2026-12-28T18:00:00", "tema": "Irônico",
@@ -56,7 +56,7 @@ POSTS = [
       ("O encravado também", "Fiel, pontual, ninguém convidou e mesmo assim ele nunca falta."),
       ("Desta vez, cumpra", "É uma mensagem no WhatsApp para marcar a avaliação. Bem mais fácil do que acordar às 5h para a academia."),
     ],
-    "caption": "Todo fim de ano é igual: a lista de promessas cresce e o laser entra nela de novo. A lâmina e o pelo encravado agradecem a sua fidelidade.\n\nBrincadeiras à parte, essa é uma das promessas mais fáceis de cumprir. Começa com uma avaliação, e o resto a gente organiza junto com você.",
+    "caption": "Todo fim de ano é igual: a lista de promessas cresce e o laser entra nela de novo. A lâmina e o pelo encravado agradecem a sua fidelidade.\n\nBrincadeiras à parte, essa é uma das promessas mais fáceis de cumprir. Começa com uma avaliação, e o resto a gente organiza junto com você.\n\nJá estamos de volta: atendemos de hoje até quarta, dia 30. Depois, retornamos na segunda, 4 de janeiro.",
   },
   {
     "slug": "05-mais-tempo-em-2027", "date": "2026-12-30T10:00:00", "tema": "Pra mulher moderna",
@@ -68,7 +68,7 @@ POSTS = [
       ("Sessões que cabem", "Horário marcado, sem fila de espera, e você segue com o seu dia."),
       ("Feliz 2027", "Que o ano novo venha leve, com tempo para o que realmente te faz bem."),
     ],
-    "caption": "Quando a gente planeja o ano, quase sempre pensa no que vai acrescentar. Mas tirar da rotina o que só toma tempo também é um ótimo plano.\n\nA lâmina de toda semana pode ser uma dessas coisas. Que 2027 chegue com mais tempo livre para você. Feliz ano novo, de toda a equipe RT.",
+    "caption": "Quando a gente planeja o ano, quase sempre pensa no que vai acrescentar. Mas tirar da rotina o que só toma tempo também é um ótimo plano.\n\nA lâmina de toda semana pode ser uma dessas coisas. Que 2027 chegue com mais tempo livre para você. Feliz ano novo, de toda a equipe RT.\n\nHoje é o nosso último dia de atendimento em 2026. Voltamos na segunda, 4 de janeiro, com a agenda aberta pelo WhatsApp.",
   },
   {
     "slug": "06-laser-no-verao", "date": "2027-01-05T18:00:00", "tema": "Por que fazer com a gente",
