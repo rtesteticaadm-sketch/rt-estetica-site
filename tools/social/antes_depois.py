@@ -20,7 +20,7 @@ WINE, WINE_INK, CREAM, GOLD = bf.WINE, bf.WINE_INK, bf.CREAM, bf.GOLD
 SOFT, SOFT_D, RING, LINE = bf.SOFT, bf.SOFT_D, bf.RING, bf.LINE
 lora, inter, tracked = bf.lora, bf.inter, bf.tracked
 
-PW, PH, GAP, PM = 456, 640, 24, 72  # fotos lado a lado
+PW, PH, GAP, PM = 456, 612, 24, 72  # fotos lado a lado
 
 
 def crop_to(im, box, w, h):
@@ -44,7 +44,7 @@ def tag(d, x, y, text, bg, fg):
     tracked(d, (x + 20, y - 15), text, f, fg, 4)
 
 
-def build(antes, depois, out, box_a, box_d):
+def build(antes, depois, out, box_a, box_d, nota=None):
     img = Image.new("RGB", (W, H), CREAM)
     TOP = 780
     ImageDraw.Draw(img).rectangle([0, 0, W, TOP], fill=WINE)
@@ -74,6 +74,9 @@ def build(antes, depois, out, box_a, box_d):
     tag(d, PM + PW + GAP, y0 + PH, "DEPOIS · 8 SESSÕES", GOLD, WINE)
 
     y = y0 + PH + 92
+    if nota:
+        d.text((PM, y0 + PH + 40), nota, font=inter(23), fill=SOFT, anchor="ls")
+        y += 20
     d.text((M, y), "Cliente satisfeito.", font=lora(54, True), fill=WINE_INK, anchor="ls")
     y += 56
     d.text((M, y), "Pele lisa, sem pelos encravados, com atendimento", font=inter(29), fill=SOFT, anchor="ls")
@@ -88,6 +91,8 @@ def build(antes, depois, out, box_a, box_d):
     img.save(out, quality=95, subsampling=0)
 
 
+NOTA = "Foto do depois tirada logo após a última sessão; a vermelhidão é passageira."
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     opts = {}
@@ -98,4 +103,5 @@ if __name__ == "__main__":
     ia, idp = Image.open(antes), Image.open(depois)
     build(antes, depois, out,
           opts.get("--antes-box", (0, 0, ia.width, ia.height)),
-          opts.get("--depois-box", (0, 0, idp.width, idp.height)))
+          opts.get("--depois-box", (0, 0, idp.width, idp.height)),
+          NOTA)
