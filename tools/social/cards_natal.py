@@ -64,14 +64,15 @@ FEED = dict(H=1350, M=80, top=570, logo=(64, 56), brand_y=98, rule_y=146, kicker
             ring_lo=(W + 100, 1320, 280))
 
 
-def card(path, L, kicker, sub, rows, features, closing, apenas, tagline):
+def card(path, L, kicker, sub, rows, features, closing, apenas, tagline,
+         head=("Promoção", "de Natal."), enfeite=None):
     H, M, TOP, s = L["H"], L["M"], L["top"], L["s"]
     img = Image.new("RGB", (W, H), CREAM)
     ImageDraw.Draw(img).rectangle([0, 0, W, TOP], fill=WINE)
     cx, cy, r = L["ring_hi"]; ring(img, cx, cy, r, RING, (0, 0, W, TOP))
     cx, cy, r = L["ring_lo"]; ring(img, cx, cy, r, LINE, (0, TOP, W, H))
     for o in L["orn"]:
-        ornament(img, *o)
+        (enfeite or ornament)(img, *o)
     d = ImageDraw.Draw(img)
 
     sz, ly = L["logo"]
@@ -83,8 +84,8 @@ def card(path, L, kicker, sub, rows, features, closing, apenas, tagline):
 
     tracked(d, (M, L["kicker_y"]), kicker, inter(int(24 * s + 1), "SemiBold"), GOLD, 5)
     y1, s1 = L["h1"]; y2, s2 = L["h2"]
-    d.text((M, y1), "Promoção", font=lora(s1), fill=CREAM, anchor="ls")
-    d.text((M - 4, y2), "de Natal.", font=lora(s2, True), fill=GOLD, anchor="ls")
+    d.text((M, y1), head[0], font=lora(s1), fill=CREAM, anchor="ls")
+    d.text((M - 4, y2), head[1], font=lora(s2, True), fill=GOLD, anchor="ls")
     y = L["sub_y"]
     for ln in sub:
         d.text((M, y), ln, font=inter(L["sub_sz"]), fill=SOFT_D, anchor="ls"); y += L["sub_lh"]
